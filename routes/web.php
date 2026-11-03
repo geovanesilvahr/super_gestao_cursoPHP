@@ -1,23 +1,15 @@
 <?php
 
 namespace App\Http\Controllers;
-
 use Illuminate\Support\Facades\Route;
 
+Route::get('/', [App\Http\Controllers\PrincipalController::class, 'principal'])->name('site.index');
+Route::get('/sobrenos', [App\Http\Controllers\SobreNosController::class, 'sobreNos'])->name('site.sobrenos');
+Route::get('/contato', [App\Http\Controllers\ContatoController::class, 'contato'])->name('site.contato');
+Route::get('/login', [App\Http\Controllers\LoginController::class, 'login'])->name('site.login');
 
-Route::get('/', function () {
-    return view('site.principal');
+Route::prefix('/app')->group(function() {
+    Route::get('/clientes', [App\Http\Controllers\ClientesController::class, 'clientes'])->name('app.clientes');
+    Route::get('/fornecedores', [App\Http\Controllers\FornecedoresController::class, 'fornecedores'])->name('app.fornecedores');
+    Route::get('/produtos', [App\Http\Controllers\ProdutosController::class, 'produtos'])->name('app.produtos');
 });
-
-Route::get('/sobre-nos', function () {
-    return view('site.sobrenos');
-});
-
-Route::get('/contato', function () {
-    return view('site.contato');
-});
-
-// Rota com recebimento de parâmetros com expressões regulares
-Route::get('/contato/{nome}/{categoria_id}', function (string $nome, int $categoria_id) {
-    echo "Estamos aqui: ".$nome." - ".$categoria_id;
-})->where('categoria_id', '[0-9]+')->where('nome', '[A-Za-z]+');
