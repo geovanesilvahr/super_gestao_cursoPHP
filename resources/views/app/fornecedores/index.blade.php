@@ -6,20 +6,46 @@
     <title>Fornecedores Index</title>
 </head>
 <body>
-    Fornecedores Index
-    {{-- Exemplo de comentário que será descartado pelo interpretador do Blade --}}
+    <h2>Fornecedores Index</h2>
 
     @php
-        // Comentário de 1 linha
-        /*
-            Comentário de múltiplas linhas
-        */
+
+
     @endphp
+ 
 
-    {{ 'Texto de teste' }}
-    <?= 'Texto de teste 2' ?>''
+    @if(count($fornecedores) > 0 && count($fornecedores) < 10)
+        <h3>Existem alguns fornecedores cadastrados</h3>
+    @elseif(count($fornecedores) > 10)
+        <h3>Existem vários fornecedores cadastrados</h3>
+    @else
+        <h3>Não existem fornecedores cadastrados</h3>
+    @endif
 
-
+    @if(count($fornecedores) > 0)
+        <table border="1">
+            <thead>
+                <tr>
+                    <th>Nome</th>
+                    <th>Status</th>
+                    <th>CNPJ</th>
+                    <th>DDD</th>
+                    <th>Telefone</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach($fornecedores as $fornecedor)
+                    <tr>
+                        <td>{{ $fornecedor['nome'] }}</td>
+                        <td>{{ $fornecedor['status'] }}</td>
+                        <td>{{ $fornecedor['cnpj'] }}</td>
+                        <td>{{ $fornecedor['ddd'] }}</td>
+                        <td>{{ $fornecedor['telefone'] }}</td>
+                    </tr>
+                @endforeach
+            </tbody>
+        </table>
+    @endif
 
 </body>
 </html>
