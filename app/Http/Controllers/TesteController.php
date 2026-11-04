@@ -7,6 +7,15 @@ use Illuminate\Http\Request;
 class TesteController extends Controller
 {
     public function teste($p1, $p2){
-        echo "A soma dos valores $p1 + $p2 é: ".($p1 + $p2);
+        
+        // Array associativo
+        //return view('site.teste', ['p1' => $p1, 'p2' => $p2]);
+
+        // Array com a função compact
+        //return view('site.teste', compact('p1', 'p2'));
+
+        // Array com a função with
+        return view('site.teste')->with('p1', $p1)->with('p2', $p2);
+
     }
 }
