@@ -47,5 +47,15 @@
         </table>
     @endif
 
+    // UNLESS: Verifica se a condição é falsa, ou seja, se não existem fornecedores cadastrados
+    @unless(count($fornecedores) > 0)
+        <h3>Não existem fornecedores cadastrados</h3>
+    @endunless
+    
+    // Verificando se a variável $fornecedores está definida
+    @isset($fornecedores)
+        <h3>Fornecedores estão definidos</h3>
+    @endisset
+
 </body>
 </html>
