@@ -16,14 +16,8 @@ Route::prefix('/app')->group(function() {
     Route::get('/produtos', [App\Http\Controllers\ProdutosController::class, 'produtos'])->name('app.produtos');
 });
 
-// Redirecionamento de rotas
-Route::get('rota1', function() {
-    echo 'Rota 1';
-})->name('site.rota1');
-
-Route::get('rota2', function() {
-    return redirect()->route('site.rota1');
-})->name('site.rota2');
+// Passando parâmetros das rotas para o controller
+Route::get('/teste/{p1}/{p2}', [App\Http\Controllers\TesteController::class, 'teste'])->name('site.rota1');
 
 // Redirecionamento de páginas inexistentes
 Route::fallback(function() {
